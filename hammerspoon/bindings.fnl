@@ -42,7 +42,7 @@
    {:handler #(launch-app "Google Chrome") :key :x}
    (if (= :music mode)
      {:handler #(launch-app "Freeform") :key :e}
-     {:handler #(launch-app "kitty") :key :e})
+     {:handler #(launch-app "Ghostty") :key :e})
    {:handler open-daily-note :key :d}
    {:handler open-weekly-note :key :w}
    {:handler #(launch-app "1Password 7") :key :p}
