@@ -25,5 +25,8 @@ opt.background = "dark"
 opt.termguicolors = true
 opt.confirm = true
 
+-- Use global clipboard
+opt.clipboard:append("unnamedplus")
+
 -- Return the module (optional but good practice)
 return {}
