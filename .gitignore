@@ -15,7 +15,7 @@ config/fisher
 # fisher install decors/fish-ghq
 config/fish/functions/__ghq_repository_search.fish
 config/fish/conf.d/ghq_key_bindings.fish
-config/fish/completions/ghq.fish
+config/fish/completions
 
 config/.exercism.json
 config/hub
@@ -24,6 +24,8 @@ config/zed
 config/raycast
 config/inngest
 config/op
+config/goose/logs
+config/goose/sessions
 
 boot/cache
 boot/credentials*
