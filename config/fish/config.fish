@@ -15,7 +15,8 @@ alias d 'sudo docker'
 alias ia 'open -a "iA Writer"'
 alias op-signin 'set -gx OP_SESSION_my (op signin my --raw)'
 alias cdicloud 'cd /Users/martinklepsch/Library/Mobile\ Documents/com~apple~CloudDocs/'
-alias cdobsidian 'cd /Users/martinklepsch/Library/Mobile\ Documents/iCloud~md~obsidian/Documents/Personal'
+set -gx OBISIDIAN '/Users/martinklepsch/Obsidian/Personal'
+alias cdobsidian "cd $OBISIDIAN"
 
 function paththis
   fish_add_path (pwd)
@@ -88,6 +89,8 @@ fish_add_path $HOME/code/03-personal/tlog/_build
 fish_add_path $HOME/.exo/bin
 fish_add_path /usr/local/bin
 fish_add_path /usr/local/sbin
+fish_add_path $HOME/.local/bin
+fish_add_path $HOME/.bun/bin
 
 # Node Stuff
 status --is-interactive; and source (nodenv init -|psub)

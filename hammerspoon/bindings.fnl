@@ -23,8 +23,8 @@
 
 (fn vault-id []
   (if (= "mk-ohana" (os.getenv "USER"))
-    "b0cf100d1371ef62"
-    "4491b0e1c7f829b7"))
+    "e3d5cb44693b804f"
+    "96f634baf9fba2ed"))
 
 (fn open-daily-note []
   ;; #_(hs.osascript.applescriptFromFile "/Users/martinklepsch/.bin/daily-note.scpt")
