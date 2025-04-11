@@ -15,8 +15,8 @@ alias d 'sudo docker'
 alias ia 'open -a "iA Writer"'
 alias op-signin 'set -gx OP_SESSION_my (op signin my --raw)'
 alias cdicloud 'cd /Users/martinklepsch/Library/Mobile\ Documents/com~apple~CloudDocs/'
-set -gx OBISIDIAN '/Users/martinklepsch/Obsidian/Personal'
-alias cdobsidian "cd $OBISIDIAN"
+set -gx OBSIDIAN_DIR '/Users/martinklepsch/Obsidian/Personal'
+alias cd-obsidian "cd $OBSIDIAN_DIR"
 
 function paththis
   fish_add_path (pwd)
@@ -200,3 +200,5 @@ end
 if test (type direnv)
   direnv hook fish | source
 end
+
+personal-services
