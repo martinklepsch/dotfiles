@@ -21,9 +21,7 @@
                              [ "figma.com" IcebreakerBrowser ]
                              ;; [ "docs.google.com" IcebreakerBrowser ]
                              [ "https?://zoom.us/j/" Zoom ]
-                             [ "https?://%w+.zoom.us/j/" Zoom ]
-                             ;; Open dynogee previews in specific Safari window for screen recording
-                             [ "https://dynogee.com/preview" SafariBrowser ]]}}))
+                             [ "https?://%w+.zoom.us/j/" Zoom ]]}}))
 
 {:init init}
 
