@@ -56,6 +56,7 @@ ${content}`;
   try {
     await fs.writeFile(filePath, fileContent, "utf8");
     logInfo(`Successfully saved note to: ${filePath}`);
+    return filePath;
   } catch (error) {
     logError(`Failed to save note to file: ${filePath}`, error);
     // Decide if this error should propagate or be handled differently
