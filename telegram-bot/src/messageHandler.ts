@@ -35,6 +35,7 @@ async function handleTextMessage(
     );
   } catch (error) {
     logError(`Failed to process text message ID: ${message.message_id}`, error);
+    console.error(error);
     // Save with fallback data if classification failed (handled in classifyAndTagText)
     // If saving failed, the error is thrown by saveNoteToFile
   }
