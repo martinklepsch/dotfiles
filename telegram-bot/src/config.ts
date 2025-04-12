@@ -17,6 +17,14 @@ function getEnvVariableAsInt(key: string, defaultValue?: number): number {
   return valueInt;
 }
 
+function getSaveDirectory(): string {
+  if (process.env.OBSIDIAN_DIR) {
+    return `${process.env.OBSIDIAN_DIR}/_memos`;
+  } else {
+    return "./notes";
+  }
+}
+
 export const config: Config = {
   telegramBotToken: getEnvVariable("TELEGRAM_BOT_TOKEN"),
   openaiApiKey: getEnvVariable("OPENAI_API_KEY"),
@@ -25,7 +33,7 @@ export const config: Config = {
     "TELEGRAM_POLLING_INTERVAL_MS",
     30000,
   ),
-  saveDirectory: getEnvVariable("OBISIDIAN", "./notes"),
+  saveDirectory: getSaveDirectory(),
   openaiClassificationModel: getEnvVariable(
     "OPENAI_CLASSIFICATION_MODEL",
     "gpt-4o",
