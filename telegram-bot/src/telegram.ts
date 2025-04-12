@@ -5,8 +5,60 @@ import os from "os"; // Keep for tmpdir
 import { config } from "./config";
 import { handleUpdate } from "./messageHandler";
 import { logError, logInfo, delay } from "./utils";
+import { CronJob } from "cron";
 
 const bot = new TelegramBot(config.telegramBotToken);
+
+/**
+ * Adds a thumbs up reaction to a Telegram message
+ * @param message The Telegram message to react to
+ */
+async function addReactionToMessage(message: TelegramBot.Message): Promise<void> {
+  const chatId = message.chat.id;
+  const messageId = message.message_id;
+  try {
+    const reaction = [{ type: "emoji", emoji: "👍" }];
+    // @ts-ignore
+    await bot.setMessageReaction(chatId, messageId, {
+      reaction: JSON.stringify(reaction),
+    });
+  } catch (error) {
+    logError("Failed to send chat action:", error);
+  }
+}
+
+/**
+ * Polls for new updates from Telegram and processes them
+ */
+async function pollForUpdates(): Promise<void> {
+  try {
+    const updates = await bot.getUpdates({
+      offset: lastUpdateId + 1,
+      timeout: config.telegramPollingIntervalMs / 1000 - 5, // Use long polling, timeout slightly less than interval
+      allowed_updates: ["message"], // Only interested in messages
+    });
+
+    if (updates.length > 0) {
+      logInfo(`Received ${updates.length} new update(s).`);
+      for (const update of updates) {
+        // Process update
+        await handleUpdate(update);
+        // Add reaction to the message if it exists
+        if (update.message) {
+          await addReactionToMessage(update.message);
+        }
+
+        // Update lastUpdateId to the highest ID processed
+        lastUpdateId = Math.max(lastUpdateId, update.update_id);
+      }
+    } else {
+      // Optional: Log when no updates are received during a poll cycle
+      logInfo("No new updates.");
+    }
+  } catch (error: any) {
+    logError("Error during Telegram polling:", error?.message || error);
+  }
+}
 
 // Keep track of the last processed update ID
 let lastUpdateId = 0;
@@ -71,53 +123,13 @@ export async function startPolling(): Promise<void> {
     `Starting Telegram polling for user ID: ${config.allowedTelegramUserId} with interval: ${config.telegramPollingIntervalMs}ms`,
   );
 
-  while (true) {
-    try {
-      const updates = await bot.getUpdates({
-        offset: lastUpdateId + 1,
-        timeout: config.telegramPollingIntervalMs / 1000 - 5, // Use long polling, timeout slightly less than interval
-        allowed_updates: ["message"], // Only interested in messages
-      });
-
-      if (updates.length > 0) {
-        logInfo(`Received ${updates.length} new update(s).`);
-        for (const update of updates) {
-          // Process update
-          await handleUpdate(update);
-          // Add reaction to the message if it exists
-          if (update.message) {
-            const chatId = update.message.chat.id;
-            const messageId = update.message.message_id;
-            try {
-              const reaction = [{ type: "emoji", emoji: "👍" }];
-              // @ts-ignore
-              await bot.setMessageReaction(chatId, messageId, {
-                reaction: JSON.stringify(reaction),
-              });
-            } catch (error) {
-              logError("Failed to send chat action:", error);
-            }
-          }
-
-          // Update lastUpdateId to the highest ID processed
-          lastUpdateId = Math.max(lastUpdateId, update.update_id);
-        }
-      } else {
-        // Optional: Log when no updates are received during a poll cycle
-        logInfo("No new updates.");
-      }
-    } catch (error: any) {
-      logError("Error during Telegram polling:", error?.message || error);
-      // Avoid spamming logs on persistent errors, wait before retrying
-      await delay(5000); // Wait 5 seconds before the next poll attempt on error
-    }
-
-    // Wait for the configured interval before the next poll
-    // Note: Long polling timeout handles waiting if no messages, but we still need
-    // a delay between polls if messages *were* received or if an error occurred.
-    // A small delay ensures we don't immediately poll again after processing.
-    await delay(1000); // Short delay after processing or error before next poll cycle
-  }
+  const job = new CronJob(
+    `*/${Math.floor(config.telegramPollingIntervalMs / 1000)} * * * * *`,
+    pollForUpdates,
+    null,
+    true,
+    "UTC",
+  );
 }
 
 // Graceful shutdown handling (optional but recommended)
