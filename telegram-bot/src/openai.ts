@@ -3,6 +3,7 @@ import { config } from "./config";
 import { AIClassificationResult } from "./types";
 import { logError, logInfo, retryAsync } from "./utils";
 import fs from "fs";
+import { is } from "date-fns/locale";
 
 const openai = new OpenAI({
   apiKey: config.openaiApiKey,
@@ -75,16 +76,14 @@ export async function classifyAndTagText(
     logInfo("Raw classification response: " + content); // Log the raw response
 
     try {
-      const result: AIClassificationResult = JSON.parse(content);
-      // Basic validation of the parsed result
-      // if (
-      //   typeof result.summary !== "string" ||
-      //   typeof result.category !== "string"
-      // ) {
-      //   throw new Error(
-      //     "Invalid JSON structure in OpenAI classification response. Expected { tags: string, category: string }",
-      //   );
-      // }
+      let temp = JSON.parse(content);
+      const isShortNote = text.length < 200;
+      const result: AIClassificationResult = {
+        summary: isShortNote ? text : temp.summary,
+        category: Array.isArray(temp.category)
+          ? temp.category
+          : [temp.category],
+      };
       logInfo(
         `Classification successful. Summary: ${result.summary}, Category: ${result.category}`,
       );
