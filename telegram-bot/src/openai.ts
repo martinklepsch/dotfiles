@@ -9,6 +9,11 @@ const openai = new OpenAI({
   apiKey: config.openaiApiKey,
 });
 
+const openrouter = new OpenAI({
+  baseURL: "https://openrouter.ai/api/v1",
+  apiKey: config.openrouterApiKey,
+});
+
 export async function transcribeAudio(audioFilePath: string): Promise<string> {
   logInfo(`Transcribing audio file: ${audioFilePath}`);
   try {
@@ -51,7 +56,7 @@ export async function classifyAndTagText(
   try {
     const completion = await retryAsync(
       async () =>
-        openai.chat.completions.create(
+        openrouter.chat.completions.create(
           {
             model: config.openaiClassificationModel,
             messages: [

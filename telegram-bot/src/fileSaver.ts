@@ -34,12 +34,10 @@ export async function saveNoteToFile(noteData: NoteData): Promise<void> {
   // Ensure the save directory exists and is writable before proceeding
   await ensureDirectoryExists(config.saveDirectory);
 
-  const wikilinkCategories = category.map((cat) => `[[${cat}]]`);
-
   const frontmatter = {
     summary,
     timestamp: `${date}T${time}`,
-    category: wikilinkCategories,
+    category: category,
     telegram_message_id,
   };
 

@@ -1,4 +1,10 @@
 import type { Config } from "./types";
+import fs from "fs";
+
+const noteClassification = fs.readFileSync(
+  `${process.env.OBSIDIAN_DIR}/Note Classification Areas.md`,
+  "utf8",
+);
 
 function getEnvVariable(key: string, defaultValue?: string): string {
   const value = process.env[key] || defaultValue;
@@ -28,23 +34,19 @@ function getSaveDirectory(): string {
 export const config: Config = {
   telegramBotToken: getEnvVariable("TELEGRAM_BOT_TOKEN"),
   openaiApiKey: getEnvVariable("OPENAI_API_KEY"),
+  openrouterApiKey: getEnvVariable("OPENROUTER_API_KEY"),
   allowedTelegramUserId: getEnvVariableAsInt("ALLOWED_TELEGRAM_USER_ID"),
-  telegramPollingIntervalMs: getEnvVariableAsInt(
-    "TELEGRAM_POLLING_INTERVAL_MS",
-    30000,
-  ),
+  telegramPollingIntervalMs: 30000,
   saveDirectory: getSaveDirectory(),
-  openaiClassificationModel: getEnvVariable(
-    "OPENAI_CLASSIFICATION_MODEL",
-    "gpt-4o",
-  ),
-  openaiTranscriptionModel: getEnvVariable(
-    "OPENAI_TRANSCRIPTION_MODEL",
-    "whisper-1",
-  ),
+  openaiClassificationModel: "openai/gpt-4o",
+  openaiTranscriptionModel: "whisper-1",
   classificationPrompt: `Analyze the following text and generate relevant categories and a summary.
-    Output ONLY a JSON object with 'summary' and 'category' keys.`,
-  openaiApiTimeoutMs: getEnvVariableAsInt("OPENAI_API_TIMEOUT_MS", 60000),
+    Output ONLY a JSON object with 'summary' and 'category' keys.
+    For the category key, chose from the list below. Some notes may belong to multiple categories.
+    Be sure to assign at least one category.
+
+    ${noteClassification}`,
+  openaiApiTimeoutMs: 60000,
 };
 
 // Basic validation

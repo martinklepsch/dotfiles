@@ -15,6 +15,7 @@ export interface NoteData {
 
 export interface Config {
   telegramBotToken: string;
+  openrouterApiKey: string;
   openaiApiKey: string;
   allowedTelegramUserId: number;
   telegramPollingIntervalMs: number;
