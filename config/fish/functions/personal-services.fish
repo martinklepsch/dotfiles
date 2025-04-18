@@ -1,5 +1,5 @@
 function personal-services
-  cd ~/etc
+  pushd ~/etc
   switch $argv[1]
     case attach
       # Check if Overmind is running before trying to connect
@@ -25,4 +25,5 @@ function personal-services
       echo "Usage: personal-services [start | attach | quit]" >&2
       return 1
   end
+  popd
 end
