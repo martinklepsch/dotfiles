@@ -129,6 +129,11 @@ export async function startPolling(): Promise<void> {
     null,
     true,
     "UTC",
+    null,
+    null,
+    null,
+    null,
+    true // wait for completion to avoid multiple concurrent calls to getUpdates
   );
 }
 
