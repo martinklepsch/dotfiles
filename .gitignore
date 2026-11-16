@@ -1,49 +1,34 @@
 .DS_Store
 .calva
 .lsp
-irssi/config
+.clj-kondo
+.cpcache
+.overmind.sock
+
+# ~/.config points at config/, so every app dumps its state, caches and
+# credentials here. Ignore everything and allowlist the configs we manage.
+/config/*
+!/config/clojure/
+!/config/fish/
+!/config/karabiner/
+!/config/karabiner.edn
+!/config/nvim/
+!/config/zsh/
+
+# fish
 config/fish/fish_history
-config/fish/fishd.nitrogen
-emacs.d/*
-emacs.d.bak/*
-!emacs.d/init.el
-!emacs.d/init.d
 config/fish/fish_read_history
 config/fish/fishd.*
-config/fisher
-
 # fisher install decors/fish-ghq
 config/fish/functions/__ghq_repository_search.fish
 config/fish/conf.d/ghq_key_bindings.fish
 config/fish/completions
 
-config/.exercism.json
-config/hub
-config/direnv
-config/zed
-config/raycast
-config/inngest
-config/op
-config/goose/logs
-config/goose/sessions
-
-boot/cache
-boot/credentials*
-
-atom/.apm
-atom/.node-gyp
-atom/blob-store
-atom/compile-cache
-atom/packages
-atom/recovery
-atom/storage
-
 config/karabiner/automatic_backups/
-
-config/gcloud
-config/configstore
 
 config/nvim/autoload/plug.vim
 config/nvim/autoload/plug.vim.old
 
 hammerspoon/Spoons
+
+telegram-bot/repomix-output.txt
