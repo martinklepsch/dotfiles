@@ -1,0 +1,21 @@
+# personal-services [start|attach|quit|stop]: manage the Overmind services in ~/etc
+(
+  cd ~/etc || exit 1
+  case $1 in
+    attach)
+      [[ -e .overmind.sock ]] || { print -u2 "Overmind is not running. Start it first."; exit 1 }
+      overmind connect
+      ;;
+    quit|stop)
+      [[ -e .overmind.sock ]] || { print -u2 "Overmind is not running. Start it first."; exit 1 }
+      overmind quit
+      ;;
+    start|'')
+      [[ -e .overmind.sock ]] || overmind start -D
+      ;;
+    *)
+      print -u2 "Usage: personal-services [start | attach | quit]"
+      exit 1
+      ;;
+  esac
+)

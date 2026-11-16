@@ -1,0 +1,28 @@
+# Export AI API keys from 1Password into the current shell.
+if ! (( $+commands[op] )); then
+  print "Error: 1Password CLI (op) is not installed"
+  print "Please install it from: https://1password.com/downloads/command-line/"
+  return 1
+fi
+
+if ! op account get &>/dev/null; then
+  print "Error: Not signed in to 1Password"
+  print "Please sign in using: op signin"
+  return 1
+fi
+
+local -A key_mappings=(
+  DEEPSEEK_API_KEY  "op://Private/Deepseek LLM CLI/credential"
+  ANTHROPIC_API_KEY "op://Private/Anthropic API key for CLI Usage/credential"
+)
+
+local name ref value
+for name ref in ${(kv)key_mappings}; do
+  print "Fetching $name from $ref"
+  if value=$(op read "$ref" 2>/dev/null) && [[ -n $value ]]; then
+    export $name=$value
+    print "✅ Successfully set $name"
+  else
+    print "❌ Failed to retrieve $name"
+  fi
+done

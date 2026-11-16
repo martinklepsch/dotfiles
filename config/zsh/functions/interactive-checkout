@@ -1,0 +1,2 @@
+# Fuzzy-find and checkout a branch
+git branch --sort=-committerdate | grep -v '^\*' | fzf | xargs git checkout

@@ -1,0 +1,5 @@
+# applypr <patch-url>: download a patch and apply it with git am -3
+local tmp=$(mktemp)
+print "Downloading patch to $tmp"
+curl -sL "$1" -o "$tmp"
+git am -3 "$tmp"

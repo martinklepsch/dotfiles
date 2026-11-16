@@ -1,0 +1,8 @@
+#compdef personal-services
+local -a subcommands=(
+  'start:Start services (default if no argument)'
+  'attach:Attach to the Overmind session'
+  'quit:Quit the Overmind session'
+  'stop:Alias for quit'
+)
+_describe 'command' subcommands

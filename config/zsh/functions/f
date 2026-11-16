@@ -1,0 +1,6 @@
+# Fuzzy-find a file (git-tracked inside a repo) and open it in $EDITOR.
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  git ls-files | uniq | fzf | xargs $EDITOR
+else
+  fzf | xargs $EDITOR
+fi

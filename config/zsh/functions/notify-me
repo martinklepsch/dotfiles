@@ -1,0 +1,17 @@
+# notify-me <command> <exit-status> <duration-ms>
+# Called after every command (see _cmd_precmd in .zshrc). Sends a macOS
+# notification when a command took at least NOTIFY_MIN_SECONDS (default 10)
+# and the terminal is not the frontmost app.
+local cmd=$1 exit_status=$2 duration_ms=$3
+[[ -z $cmd ]] && return
+(( duration_ms >= ${NOTIFY_MIN_SECONDS:-10} * 1000 )) || return
+(( $+commands[terminal-notifier] )) || return
+
+local terminal_id=${__CFBundleIdentifier:-com.mitchellh.ghostty}
+local front_id
+front_id=$(osascript -e 'tell application "System Events" to get bundle identifier of first application process whose frontmost is true' 2>/dev/null)
+[[ $front_id == $terminal_id ]] && return
+
+local message=done
+(( exit_status != 0 )) && message="failed ($exit_status)"
+terminal-notifier -message "$message" -title "$cmd" -activate "$terminal_id" >/dev/null

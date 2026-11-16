@@ -1,0 +1,15 @@
+# kill-port <PORT>: kill the process(es) listening on a TCP port
+if (( $# == 0 )); then
+  print -u2 "Usage: kill-port <PORT>"
+  return 1
+fi
+
+local port=$1
+local -a pids=(${(f)"$(lsof -ti tcp:$port)"})
+if (( ${#pids} == 0 )); then
+  print -u2 "No process listening on port $port"
+  return 1
+fi
+
+print "Killing process(es) on port $port: $pids"
+kill $pids

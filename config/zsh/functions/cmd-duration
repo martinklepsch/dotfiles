@@ -1,0 +1,22 @@
+# Print the duration of the previous command in human-readable form.
+local duration=$CMD_DURATION
+if [[ -z $duration ]]; then
+  print "No command duration available"
+  return 1
+fi
+
+local -i ms=$(( duration % 1000 ))
+local -i s=$(( duration / 1000 % 60 ))
+local -i m=$(( duration / 60000 % 60 ))
+local -i h=$(( duration / 3600000 ))
+
+local result=""
+(( h > 0 )) && result="${h}h"
+(( m > 0 || h > 0 )) && result="${result}${m}m"
+(( s > 0 || m > 0 || h > 0 )) && result="${result}${s}s"
+
+if [[ -z $result ]]; then
+  print "${ms}ms"
+else
+  print "$result ${ms}ms"
+fi

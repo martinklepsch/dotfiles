@@ -1,0 +1,29 @@
+# claude-wt <slug>: create a dated git worktree for Claude Code
+if (( $# < 1 )); then
+  print "Usage: claude-wt <slug>"
+  return 1
+fi
+
+local slug=$1
+local branch_name="$(date +%Y-%m-%d)-$slug"
+local git_root
+git_root=$(git rev-parse --show-toplevel) || return 1
+local worktree_path="${git_root:h}/$branch_name"
+
+git worktree add -b "$branch_name" "$worktree_path" || return 1
+print "Created worktree at $worktree_path on branch $branch_name"
+
+# Copy .env and .env.local files preserving relative paths
+local env_file
+for env_file in ${(f)"$(find . \( -name .env -o -name .env.local \) -not -path '*/node_modules/*' 2>/dev/null)"}; do
+  mkdir -p "${worktree_path}/${env_file:h}"
+  cp "$env_file" "$worktree_path/$env_file"
+  print "Copied $env_file"
+done
+
+cd "$worktree_path"
+print "Installing dependencies..."
+bun install
+
+print "Starting Claude..."
+claude

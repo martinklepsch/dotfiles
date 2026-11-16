@@ -1,0 +1,8 @@
+# sanitize-pics <dir-or-files>: rename photos by capture date and camera, normalize extensions
+exiftool '-filename<${datetimeoriginal}_${model;}.%e' -d "%Y-%m-%d_%H-%M-%S%%-c" "$1"
+
+local f
+for f in *.JPG(N);  do mv -i -- "$f" "${f:r}.jpg"; done
+for f in *.JPEG(N); do mv -i -- "$f" "${f:r}.jpg"; done
+for f in *.jpeg(N); do mv -i -- "$f" "${f:r}.jpg"; done
+for f in *.MOV(N);  do mv -i -- "$f" "${f:r}.mov"; done

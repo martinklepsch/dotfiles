@@ -1,0 +1,5 @@
+# Open today's blog post in Cursor.
+local repo=~/code/03-personal/martinklepsch.org
+local file_path="$repo/src/content/posts/$(date +%Y-%m-%d).md"
+mkdir -p "${file_path:h}"
+cursor -n "$repo" "$file_path"

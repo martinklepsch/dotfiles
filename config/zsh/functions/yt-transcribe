@@ -1,0 +1,48 @@
+# yt-transcribe <youtube-url> [mw transcribe options...]
+# Download low-quality audio and transcribe it with MacWhisper (mw); prints the transcript path.
+if (( $# == 0 )); then
+  print -u2 "usage: yt-transcribe <youtube-url> [mw transcribe options...]"
+  return 1
+fi
+
+local url=$1
+shift
+local -a mw_opts=("$@")
+
+local tmpdir=$(mktemp -d)
+local audio="$tmpdir/audio.m4a"
+
+print -u2 "Downloading low-quality audio from $url ..."
+if ! yt-dlp -f "worstaudio/worst" -x --audio-format m4a -o "$tmpdir/audio.%(ext)s" "$url"; then
+  print -u2 "yt-dlp failed"
+  rm -rf "$tmpdir"
+  return 1
+fi
+
+# yt-dlp may have produced a different extension; take whatever audio file exists
+if [[ ! -f $audio ]]; then
+  local -a found=("$tmpdir"/audio.*(N))
+  audio=${found[1]}
+fi
+
+if [[ ! -f $audio ]]; then
+  print -u2 "No audio file found after download"
+  rm -rf "$tmpdir"
+  return 1
+fi
+
+print -u2 "Transcribing $audio ..."
+local transcript
+transcript=$(mw transcribe "$audio" "${mw_opts[@]}")
+local status_code=$?
+
+rm -rf "$tmpdir"
+
+if (( status_code != 0 )); then
+  print -u2 "mw transcribe failed"
+  return $status_code
+fi
+
+local outfile="$(mktemp -t yt-transcribe).txt"
+print -r -- "$transcript" > "$outfile"
+print -r -- "$outfile"

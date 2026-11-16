@@ -1,0 +1,7 @@
+# Add the current directory to PATH, now and in future shells (like fish_add_path).
+local file="$ZDOTDIR/paths.local"
+if ! grep -qxF -- "$PWD" "$file" 2>/dev/null; then
+  print -r -- "$PWD" >> "$file"
+fi
+path=("$PWD" $path)
+print "Added $PWD to PATH"
