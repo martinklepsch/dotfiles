@@ -13,6 +13,7 @@ alias lg 'lazygit'
 alias og 'ogpk -p'
 alias d 'sudo docker'
 alias ia 'open -a "iA Writer"'
+alias pn 'pnpm'
 alias op-signin 'set -gx OP_SESSION_my (op signin my --raw)'
 alias cdicloud 'cd /Users/martinklepsch/Library/Mobile\ Documents/com~apple~CloudDocs/'
 set -gx OBSIDIAN_DIR '/Users/martinklepsch/Obsidian/Personal'
@@ -65,7 +66,6 @@ alias view-pr 'gh pr view --web'
 
 alias ec 'pushd ~/etc; git ls-files | fzf | xargs $EDITOR; popd'
 alias ef '$EDITOR ~/.config/fish/config.fish'
-alias ea '$EDITOR ~/.config/awesome/rc.lua'
 alias eg '$EDITOR ~/.gitconfig'
 alias et '$EDITOR ~/.tmux.conf'
 alias ev '$EDITOR ~/.config/nvim/init.lua'
@@ -93,7 +93,7 @@ fish_add_path $HOME/.local/bin
 fish_add_path $HOME/.bun/bin
 
 # Node Stuff
-status --is-interactive; and source (nodenv init -|psub)
+status --is-interactive;
 
 # Java Stuff
 # set -x JAVA_HOME (/usr/libexec/java_home -v 1.8)
@@ -110,9 +110,10 @@ set -gx GOPATH ~/code/08-go
 set -gx PATH $GOPATH/bin $PATH
 
 set -gx fish_greeting ''
-set -gx EDITOR 'nvim'
+set -gx EDITOR 'zed'
 set -gx XDG_CONFIG_HOME ~/.config
 set -gx COMMAND_MODE unix2003
+set -gx OP_BIOMETRIC_UNLOCK_ENABLED true
 
 alias ...   'cd ../..'
 alias ....  'cd ../../..'
@@ -149,7 +150,7 @@ end
 set __fish_git_prompt_show_informative_status 'yes'
 set __fish_git_prompt_showstashstate 'yes'
 set __fish_git_prompt_showupstream 'yes'
-set __fish_git_prompt_color_branch yellow
+set __fish_git_prompt_color_branch blue
 set __fish_git_prompt_color_upstream_ahead green
 set __fish_git_prompt_color_upstream_behind red
 
@@ -179,7 +180,15 @@ if status --is-interactive
         set_color red
     end
 
-    printf '%s' (prompt_pwd)
+    set -l git_toplevel (git rev-parse --show-toplevel 2>/dev/null)
+    if test -n "$git_toplevel"
+      set -l rel (string replace "$git_toplevel" "" $PWD)
+      if test -n "$rel"
+        printf '%s' (string sub -s 2 $rel)
+      end
+    else
+      printf '%s' (prompt_pwd)
+    end
     set_color normal
 
     # I once accidentially deleted the file defining tlog_prompt
@@ -202,3 +211,7 @@ if test (type direnv)
 end
 
 personal-services
+
+# Added by OrbStack: command-line tools and integration
+# This won't be added again if you remove it.
+source ~/.orbstack/shell/init2.fish 2>/dev/null || :
