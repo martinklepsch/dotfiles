@@ -60,7 +60,7 @@
   stashl = stash list --date=local
   contributors = shortlog -s -n --all
 [push]
-  default = tracking
+  default = simple
   autoSetupRemote = true
 [filter "media"]
   clean = git-media-clean %f
@@ -93,3 +93,9 @@
 ;     file-decoration-style = none
 [init]
 	defaultBranch = main
+[credential "https://github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/opt/homebrew/bin/gh auth git-credential

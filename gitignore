@@ -7,3 +7,5 @@ node_modules
 .nrepl-port
 .shadow-cljs
 .lsp
+
+**/.claude/settings.local.json
