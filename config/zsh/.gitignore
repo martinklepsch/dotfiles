@@ -1,3 +1,5 @@
 .zsh_history
 .zcompdump*
 paths.local
+.zcompcache/
+.zsh_sessions/
