@@ -1,0 +1,599 @@
+tap "almonk/ogpk"
+tap "anomalyco/tap"
+tap "aws/tap"
+tap "ayu5h-raj/tap"
+tap "babashka/brew"
+tap "borkdude/brew"
+tap "candid82/brew"
+tap "clojure-lsp/brew"
+tap "cloudflare/cloudflare"
+tap "deepanshumishraa/tap"
+tap "federico-terzi/espanso"
+tap "gastownhall/beads", "https://github.com/gastownhall/homebrew-beads.git"
+tap "github/gh"
+tap "hashicorp/tap"
+tap "homebrew/bundle"
+tap "homebrew/services"
+tap "huahaiy/brew"
+tap "jesseduffield/lazygit"
+tap "leostera/git-twig", "https://github.com/leostera/git-twig"
+tap "libsql/sqld"
+tap "lihaoyun6/tap"
+tap "mklement0/ttab", "https://github.com/mklement0/ttab.git"
+tap "modem-dev/tap"
+tap "oven-sh/bun"
+tap "parallel-web/tap"
+tap "polyfy/polylith"
+tap "simonw/llm"
+tap "sqitchers/sqitch"
+tap "stripe/stripe-cli"
+tap "supabase/tap"
+tap "sushaantu/cloudflare-status-bar"
+tap "tursodatabase/tap"
+tap "xberg-io/tap", "https://github.com/xberg-io/homebrew-tap.git"
+tap "yqrashawn/goku"
+# Run your GitHub Actions locally
+brew "act"
+# CLI tool for working with Architecture Decision Records
+brew "adr-tools"
+# All-in-one AI-Powered CLI Chat & Copilot
+brew "aichat"
+# General-purpose data compression with high compression ratio
+brew "xz"
+# AI pair programming in your terminal
+brew "aider"
+# TIFF library and utilities
+brew "libtiff"
+# Image format providing lossless and lossy compression for web images
+brew "webp"
+# Color management engine supporting ICC profiles
+brew "little-cms2"
+# New file format for still image compression
+brew "jpeg-xl"
+# Codec library for encoding and decoding AV1 video streams
+brew "aom"
+# Download with resuming and segmented downloading
+brew "aria2"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.11"
+# Record and share terminal sessions
+brew "asciinema"
+# Distributed revision control system
+brew "git"
+# Extendable version manager with support for Ruby, Node.js, Erlang & more
+brew "asdf"
+# Tool for generating GNU Standards-compliant Makefiles
+brew "automake"
+# C parser in Python
+brew "pycparser"
+# C Foreign Function Interface for Python
+brew "cffi"
+# Cryptographic recipes and primitives for Python
+brew "cryptography"
+# CLI tool to build, test, debug, and deploy Serverless applications using AWS SAM
+brew "aws-sam-cli"
+# Official Amazon AWS command-line interface
+brew "awscli"
+# Microsoft Azure CLI 2.0
+brew "azure-cli"
+# Bourne-Again SHell, a UNIX command interpreter
+brew "bash"
+# Clone of cat(1) with syntax highlighting and Git integration
+brew "bat"
+# Collection of portable C++ source libraries
+brew "boost"
+# Core application library for C
+brew "glib"
+# Vector graphics library with cross-device output support
+brew "cairo"
+# OpenType text shaping engine
+brew "harfbuzz"
+# Build tooling for Clojure
+brew "boot-clj"
+# New way to see and navigate directory trees
+brew "broot"
+# Powerful, enterprise-ready, open source web server with automatic HTTPS
+brew "caddy"
+# Object-file caching compiler wrapper
+brew "ccache"
+# Validate CloudFormation templates against the CloudFormation spec
+brew "cfn-lint"
+# Official command-line tool for CircleCI
+brew "circleci"
+# Formatting Clojure code
+brew "cljfmt"
+# Statistics utility to count lines of code
+brew "cloc"
+# Readline wrapper: adds readline support to tools that lack it
+brew "rlwrap"
+# Dynamic, general-purpose programming language
+brew "clojure"
+# Cloudflare Tunnel client (formerly Argo Tunnel)
+brew "cloudflared"
+# Cross-platform make
+brew "cmake"
+# Utility that creates projects from templates
+brew "cookiecutter"
+# GNU File, Shell, and Text utilities
+brew "coreutils"
+# Suite of command-line tools for converting to and working with CSV
+brew "csvkit"
+# Open source multi-tool for exploring and publishing data
+brew "datasette"
+# Secure runtime for JavaScript and TypeScript
+brew "deno"
+# Diff that understands syntax
+brew "difftastic"
+# Load/unload environment variables based on $PWD
+brew "direnv"
+# Tool for exploring each layer in a docker image
+brew "dive"
+# Pack, ship and run any application as a lightweight container
+brew "docker", link: false
+# Create Docker hosts locally and on cloud providers
+brew "docker-machine"
+# Command-line tool for DigitalOcean
+brew "doctl"
+# Text processing system for reStructuredText
+brew "docutils"
+# Command-line DNS client
+brew "dog"
+# More intuitive version of du in rust
+brew "dust"
+# Utilities for the ext2, ext3, and ext4 file systems
+brew "e2fsprogs"
+# Collection of reusable C++ library artifacts developed at Facebook
+brew "folly"
+# C++14 implementation of the TLS-1.3 standard
+brew "fizz"
+# Modular, composable client/server abstractions framework
+brew "wangle"
+# Facebook's branch of Apache Thrift, including a new C++ server
+brew "fbthrift"
+# Thrift functions for querying information from a service
+brew "fb303"
+# Shared library for Watchman and Eden projects
+brew "edencommon"
+# Run arbitrary commands when files change
+brew "entr"
+# Command-line tool to interact with exercism.io
+brew "exercism"
+# Perl lib for reading and writing EXIF metadata
+brew "exiftool"
+# Efficient Duplicate File Finder
+brew "fclones"
+# Identify or delete duplicate files
+brew "fdupes"
+# Powerful, lightweight programming language
+brew "lua"
+# Lua Lisp Language
+brew "fennel"
+# International domain name library (IDNA2008, Punycode and TR46)
+brew "libidn2"
+# Validating, recursive, caching DNS resolver
+brew "unbound"
+# GNU Transport Layer Security (TLS) Library
+brew "gnutls"
+# Library for JPEG-2000 image manipulation
+brew "openjpeg"
+# Image processing and image analysis library
+brew "leptonica"
+# Subtitle renderer for the ASS/SSA subtitle format
+brew "libass"
+# Blu-Ray disc playback library for media players like VLC
+brew "libbluray"
+# Framework for layout and rendering of i18n text
+brew "pango"
+# OCR (Optical Character Recognition) engine
+brew "tesseract"
+# Play, record, convert, and stream select audio and video codecs
+brew "ffmpeg"
+# User-friendly command-line shell for UNIX-like operating systems
+brew "fish"
+# Command-line tools for fly.io services
+brew "flyctl"
+# Command-line fuzzy finder written in Go
+brew "fzf"
+# Library for encoding and decoding .avif files
+brew "libavif"
+# Graphics library to dynamically manipulate images
+brew "gd"
+# Toolkit for image loading and pixel buffer manipulation
+brew "gdk-pixbuf"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node"
+# Interact with Google Gemini AI models from the command-line
+brew "gemini-cli"
+# GitHub command-line tool
+brew "gh"
+# Interpreter for PostScript and PDF
+brew "ghostscript"
+# Remote repository management made easy
+brew "ghq"
+# GIF image/animation creator/editor
+brew "gifsicle"
+# Command-line utility for uploading Gists
+brew "gist"
+# Syntax-highlighting pager for git and diff output
+brew "git-delta"
+# Quickly rewrite git repository history
+brew "git-filter-repo"
+# Audit git repos for secrets
+brew "gitleaks"
+# GNU implementation of the famous stream editor
+brew "gnu-sed"
+# GNU version of the tar archiving utility
+brew "gnu-tar"
+# Passphrase entry dialog utilizing the Assuan protocol
+brew "pinentry"
+# GNU Privacy Guard (OpenPGP)
+brew "gnupg"
+# Open source programming language to build simple/reliable/efficient software
+brew "go"
+# Log analyzer and interactive viewer for the Apache Webserver
+brew "goaccess"
+# Package compiler and linker metadata toolkit
+brew "pkgconf"
+# Generate introspection data for GObject libraries
+brew "gobject-introspection"
+# Google Suite CLI
+brew "gogcli"
+# Library access to GnuPG
+brew "gpgme"
+# Database of common MIME types
+brew "shared-mime-info"
+# ISO/IEC 23008-12:2017 HEIF file format decoder and encoder
+brew "libheif"
+# Generic library support script
+brew "libtool"
+# Image processing tools collection
+brew "graphicsmagick"
+# Image manipulation
+brew "netpbm"
+# GNU triangulated surface library
+brew "gts"
+# C/C++ and Java libraries for Unicode and globalization
+brew "icu4c@76"
+# Library to render SVG files using Cairo
+brew "librsvg"
+# Graph visualization software from AT&T and Bell Labs
+brew "graphviz"
+# GitHub Markdown previewer
+brew "grip"
+# GNU Ubiquitous Intelligent Language for Extensions
+brew "guile"
+# Popular GNU data compression program
+brew "gzip"
+# Command-line interface for Hetzner Cloud
+brew "hcloud"
+# HTTP load generator, ApacheBench (ab) replacement
+brew "hey"
+# Convert source code to formatted text with syntax highlighting
+brew "highlight"
+# Easy plain text accounting with command-line, terminal and web UIs
+brew "hledger"
+# Uses CSS selectors to extract bits content from HTML files
+brew "htmlq"
+# Improved top (interactive process viewer)
+brew "htop"
+# User-friendly cURL replacement (command-line HTTP client)
+brew "httpie"
+# Add GitHub support to git on the command-line
+brew "hub"
+# Library for reading RAW files from digital photo cameras
+brew "libraw"
+# Tools and libraries to manipulate images in select formats
+brew "imagemagick"
+# International Ispell
+brew "ispell"
+# Lightweight and flexible command-line JSON processor
+brew "jq"
+# Command-line note taker
+brew "jrnl"
+# Modern load testing tool, using Go and JavaScript
+brew "k6"
+# Easy way to access the system keyring service from python
+brew "keyring"
+# Lazier way to manage everything docker
+brew "lazydocker"
+# Simple terminal UI for git commands
+brew "lazygit"
+# Command-line, double-entry accounting tool
+brew "ledger"
+# Fast and powerful Git hooks manager for any type of projects
+brew "lefthook"
+# Build tool for Clojure
+brew "leiningen"
+# Key-value storage library with ordered mapping
+brew "leveldb"
+# Conversion library
+brew "libiconv"
+# Utilities for the PST file format
+brew "libpst"
+# Access large language models from the command-line
+brew "llm"
+# Package manager for the Lua programming language
+brew "luarocks"
+# Mac App Store command-line interface
+brew "mas"
+# Java-based project management
+brew "maven"
+# Simple tool to make locally trusted development certificates
+brew "mkcert"
+# Collection of tools that nobody wrote when UNIX was young
+brew "moreutils"
+# QUIC transport protocol implementation
+brew "mvfst"
+# Ambitious Vim-fork focused on extensibility and agility
+brew "neovim"
+# Small build system for use with gyp or CMake
+brew "ninja"
+# Port scanning utility for large networks
+brew "nmap"
+# Open-source, cross-platform JavaScript runtime environment
+brew "node@24"
+# Manage multiple Node.js versions
+brew "nvm"
+# General purpose programming language in the ML family
+brew "ocaml"
+# Adds an OCR text layer to scanned PDF files
+brew "ocrmypdf"
+# OCaml package manager
+brew "opam"
+# Development kit for the Java programming language
+brew "openjdk@11"
+# PNG file optimizer
+brew "optipng"
+# Terminal multiplexer
+brew "tmux"
+# Process manager for Procfile-based applications and tmux
+brew "overmind"
+# Swiss-army knife of markup format conversion
+brew "pandoc"
+# QR Code generation
+brew "qrencode"
+# Password manager
+brew "pass"
+# Small collection of programs that operate on patch files
+brew "patchutils"
+# Pinentry for GPG on Mac
+brew "pinentry-mac"
+# Execute binaries from Python packages in isolated environments
+brew "pipx"
+# Fast, disk space efficient package manager
+brew "pnpm"
+# Open source backend for your next project in 1 file
+brew "pocketbase", link: false
+# Python package management tool
+brew "poetry"
+# Object-relational database system
+brew "postgresql@15"
+# Object-relational database system
+brew "postgresql@16", restart_service: :changed
+# Command-line shell and scripting language
+brew "powershell", link: false
+# Password generator
+brew "pwgen"
+# Python version management
+brew "pyenv"
+# Alternative to pyenv for managing virtualenvs
+brew "pyenv-virtualenvwrapper"
+# Python implementation of Markdown
+brew "python-markdown"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.10"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.8"
+# Interpreted, interactive, object-oriented programming language
+brew "python@3.9"
+# File browser
+brew "ranger"
+# Rsync for cloud storage
+brew "rclone"
+# Reattach process (e.g., tmux) to background
+brew "reattach-to-user-namespace"
+# Persistent key-value database, with built-in net interface
+brew "redis"
+# Perl-powered file rename script with many helpful built-ins
+brew "rename"
+# Search tool like grep and The Silver Searcher
+brew "ripgrep"
+# Powerful, clean, object-oriented scripting language
+brew "ruby", link: false
+# XSLT and XQuery processor
+brew "saxon"
+# Work with remote images registries
+brew "skopeo"
+# Simple tool to count source lines of code
+brew "sloc"
+# Analyze how space is allocated inside an SQLite file
+brew "sqlite-analyzer"
+# Send macOS User Notifications from the command-line
+brew "terminal-notifier"
+# Enables extra languages support for Tesseract
+brew "tesseract-lang"
+# Terraform version manager inspired by rbenv
+brew "tfenv"
+# Code-search similar to ack
+brew "the_silver_searcher"
+# Granddaddy of HTML tools, with support for modern standards
+brew "tidy-html5"
+# Text interface for Git repositories
+brew "tig"
+# Terminal image and video viewer
+brew "timg"
+# Program that allows you to count code, quickly
+brew "tokei"
+# Modern reverse proxy
+brew "traefik"
+# Extremely fast Python package installer and resolver, written in Rust
+brew "uv"
+# Execute commands when watched files change
+brew "watchexec"
+# Watch files and take action when they change
+brew "watchman"
+# Command-line tool to track (your) time
+brew "watson"
+# Watch arbitrary files and respond with arbitrary commands
+brew "wgo"
+# CLI tool for Cloudflare Workers
+brew "wrangler"
+# HTTP benchmarking tool
+brew "wrk"
+# Generate your Xcode project from a spec file and your folder structure
+brew "xcodegen"
+# JavaScript package manager
+brew "yarn"
+# Download YouTube videos from the command-line
+brew "youtube-dl"
+# Feature-rich command-line audio/video downloader
+brew "yt-dlp"
+# Programming language designed for robustness, optimality, and clarity
+brew "zig"
+# Fish-like fast/unobtrusive autosuggestions for zsh
+brew "zsh-autosuggestions"
+# Zsh port of Fish shell's history search
+brew "zsh-history-substring-search"
+# Fish shell like syntax highlighting for zsh
+brew "zsh-syntax-highlighting"
+# Command-line interface for 1Password
+cask "1password-cli"
+# Browse, search and analyse your past AI coding sessions
+cask "agentsview"
+# GPU-accelerated terminal emulator
+cask "alacritty"
+# Chromium based browser
+cask "arc"
+# Multi-track audio editor and recorder
+cask "audacity"
+# Menu bar icon organiser
+cask "bartender"
+# Virtual Audio Driver
+cask "blackhole-2ch"
+# Open source, extensible AI agent that goes beyond code suggestions
+cask "block-goose"
+# Prevents your sleeping computer from connecting to Bluetooth accessories
+cask "bluesnooze"
+# Web browser focusing on privacy
+cask "brave-browser"
+# Tool for formatting Clojure code
+cask "cljstyle"
+cask "sushaantu/cloudflare-status-bar/cloudflare-status-bar"
+# Brings the power of Copilot coding agent directly to your terminal
+cask "copilot-cli"
+# API documentation browser and code snippet manager
+cask "dash"
+# App to build and share containerised applications and microservices
+cask "docker-desktop"
+# Developer platform
+cask "dotnet-sdk"
+# Collaborative team software
+cask "figma"
+# Web browser
+cask "firefox"
+# Screen colour temperature controller
+cask "flux-app"
+cask "font-m+"
+# Set of tools to manage resources and applications hosted on Google Cloud
+cask "gcloud-cli"
+# Terminal emulator that uses platform-native UI and GPU acceleration
+cask "ghostty"
+# Web browser
+cask "google-chrome"
+# Tools to protect your emails and files
+cask "gpg-suite"
+# Desktop automation application
+cask "hammerspoon"
+# Open-source video transcoder
+cask "handbrake-app"
+cask "anomalyco/tap/hex"
+# Tool to optimise images to a smaller size
+cask "imageoptim"
+# Terminal emulator as alternative to Apple's Terminal app
+cask "iterm2"
+# Menu bar calendar
+cask "itsycal"
+# Keyboard customiser
+cask "karabiner-elements"
+# GPU-based terminal emulator
+cask "kitty"
+# Free cross-platform office suite, fresh version
+cask "libreoffice"
+# Screen and video recording software
+cask "loom"
+# Helps you learn to play your instrument
+cask "melodics"
+# CSV editor
+cask "modern-csv"
+# Tool to control external monitor brightness & volume
+cask "monitorcontrol"
+# App to write, plan, collaborate, and get organised
+cask "notion"
+# Calculator and converter application
+cask "numi"
+# Finds large, unwanted files and deletes them
+cask "omnidisksweeper"
+# AI coding agent desktop client
+cask "opencode-desktop"
+# Replacement for Docker Desktop
+cask "orbstack"
+# CLI for the Parallel API - search, extract, research, and enrich data
+cask "parallel-web/tap/parallel-cli", trusted: true
+cask "powershell"
+# Quick Look generator for Markdown files
+cask "qlmarkdown"
+cask "ayu5h-raj/tap/quickcsv"
+cask "lihaoyun6/tap/quickrecorder"
+# Archive manager for data compression and backups
+cask "rar"
+# Team communication and collaboration software
+cask "slack"
+# Music streaming service
+cask "spotify"
+# JDK from the Eclipse Foundation (Adoptium)
+cask "temurin"
+# Unpacks archive files
+cask "the-unarchiver"
+# Open-source BitTorrent client
+cask "transmission"
+# Remote pair programming app
+cask "tuple"
+# OpenVPN client with AppleScript support
+cask "viscosity"
+# Open-source code editor
+cask "visual-studio-code"
+# Multimedia player
+cask "vlc"
+# Video communication and virtual meeting platform
+cask "zoom"
+# Library to reformat Clojure and Clojurescript source code and s-expressions
+cask "zprint"
+mas "Amphetamine", id: 937984704
+mas "Beadster", id: 6754286462
+mas "Bear", id: 1091189122
+mas "Color Picker", id: 1545870783
+mas "Exporter", id: 1099120373
+mas "FieldKit", id: 1612653346
+mas "iA Writer", id: 775737590
+mas "iMazing Converter", id: 1292198261
+mas "k3i", id: 0
+mas "Microsoft Outlook", id: 985367838
+mas "MoneyMoney", id: 872698314
+mas "Numbers", id: 361304891
+mas "Numbers", id: 409203825
+mas "OneDrive", id: 823766827
+mas "Reeder", id: 6475002485
+mas "Session", id: 1521432881
+mas "Tagr", id: 1450308734
+mas "Telegram", id: 747648890
+mas "TestFlight", id: 899247664
+mas "The Unarchiver", id: 425424353
+mas "Wander", id: 6791206855
+mas "WhatsApp", id: 310633997
+mas "Windows App", id: 1295203466
+mas "WireGuard", id: 1451685025
+mas "Xcode", id: 497799835
+uv "pdf-invoice-extractor"
+npm "@openai/codex"
+npm "@simular-ai/simulang"
+npm "http-server"
