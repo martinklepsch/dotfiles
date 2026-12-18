@@ -38,7 +38,7 @@
 
 
 (fn bindings_spec [mode]
-  [{:handler #(launch-app "Rex Beta") :key :t}
+  [{:handler #(launch-app "Rex") :key :t}
    {:handler #(launch-app "Google Chrome") :key :x}
    (if (= :music mode)
      {:handler #(launch-app "Freeform") :key :e}
