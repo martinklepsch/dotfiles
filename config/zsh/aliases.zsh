@@ -24,7 +24,7 @@ alias g='git'
 alias view-pr='gh pr view --web'
 
 alias ec='pushd ~/etc; git ls-files | fzf | xargs $EDITOR; popd'
-alias ef='$EDITOR ~/.config/fish/config.fish'
+alias ez='$EDITOR ~/.config/zsh/.zshrc'
 alias ez='$EDITOR $ZDOTDIR'
 alias eg='$EDITOR ~/.gitconfig'
 alias et='$EDITOR ~/.tmux.conf'

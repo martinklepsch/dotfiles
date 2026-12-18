@@ -1,122 +1,29 @@
-#!/opt/homebrew/bin/fish
+#!/bin/zsh
+# Symlink the dotfiles in ~/etc into place. Safe to re-run: existing correct
+# links are left alone, anything else in the way is reported, never replaced.
 
-# How to overwrite previously printed line
-# (in both cases hallo gets printed)
-# echo -e "test\rhallo"
-# printf "test\rhallo"
+base="$HOME/etc"
 
-# Filling lines with padding characters:
-# http://stackoverflow.com/questions/4409399/padding-characters-in-printf
-# Basic alternative using overwriting as above
-# echo -e "---------------------------- [UP]\r$PROC_NAME "
-
-function fish_config_autowrite_message
-  echo "Fish creates temporary files in \$XDG_CONFIG_HOME"
-  echo "because they are recreated all the time this can be"
-  echo "an issue when trying to link ~/.config"
-  echo
-  echo "A reasonable workaround is temporarily setting"
-  echo "\$XDG_CONFIG_HOME to /tmp/xdg-config-temp"
-
-end
-
-function delay
-  sleep 0.3
-end
-
-function my_readlink
-  # GNU alternative would be
-  # echo (readlink $argv[1])
-  echo (stat -f "%Y" $argv[1])
-end
-
-function tildify
-  set -l path $argv[1]
-  set -l without_home (string replace $HOME "" $argv[1])
-  echo "~$without_home"
-end
-
-function install1
-  set -l source $argv[1]
-  set -l destination $argv[2]
-  set -l in_progress "⏳ "
-  set -l success "✅ "
-  set -l warn "⚠️ "
-  set -l error "🔴 "
-
-  # potential verbose output
-  # echo "source $source"
-  # echo "destination $destination"
-  # echo "existing_source" (readlink $destination)
-
-  set_color white;
-  printf "%s Processing %s" $in_progress (tildify $destination)
-  delay
-
-  # link exists
-  if test -L $destination
-    set -l existing_source (my_readlink $destination)
-    # printf "\r%s Symlink exists at %s\n" $warn (tildify $destination)
-    # echo "Destination of existing link $existing_source"
-
-    if test $existing_source = $source
-      printf "\r%s Correct link present for %s\n" $success (tildify $destination)
+link() {
+  local src=$1 dst=$2 shown=${2/#$HOME/\~}
+  if [[ -L $dst ]]; then
+    if [[ $(readlink "$dst") == "$src" ]]; then
+      print -P "%F{green}✅ $shown%f"
     else
-      set_color yellow;
-      printf $destination
-      printf "\r%s Different link exists for %s: %s\n" $warn (tildify $destination) $existing_source
-    end
-
-  # regular file exists
-  else if test -e $destination
-    set_color yellow;
-    printf "\r%s Regular file exists at %s\n" $warn (tildify $destination)
-    if test "$HOME/.config" = $destination
-      fish_config_autowrite_message
-    end
-
-  # no link or file, proceed with install
+      print -P "%F{yellow}⚠️  $shown links elsewhere: $(readlink "$dst")%f"
+    fi
+  elif [[ -e $dst ]]; then
+    print -P "%F{yellow}⚠️  $shown exists as a regular file/dir, left alone%f"
   else
-    set_color green;
-    printf "\r%s Installing %s to %s" $in_progress (tildify $source) (tildify $destination)
-    delay
-    ln -s $source $destination
-    printf "\r%s Installed %s to %s \n" $success (tildify $source) (tildify $destination)
-  end
-end
+    mkdir -p "${dst:h}"
+    ln -s "$src" "$dst"
+    print -P "%F{green}➕ $shown -> ${src/#$HOME/\~}%f"
+  fi
+}
 
-function install
-  set -l base ~/etc
-
-  if not test (which readlink)
-    set_color red;
-    printf "$error readlink is required\n"
-    return 1
-  end
-
-  # TODO figure out some getopt stuff to allow installing only selected configs
-  # http://stackoverflow.com/questions/16048757/fish-function-option-param-parser
-
-  ## Directories
-  # install1 $base/atom    ~/.atom
-  # install1 $base/emacs.d ~/.emacs.d
-  # install1 $base/spacemacs.d    ~/.spacemacs.d
-  # install1 $base/boot    ~/.boot
-  install1 $base/bin     ~/.bin
-  install1 $base/config  ~/.config
-  install1 $base/hammerspoon  ~/.hammerspoon
-
-  ## Regular files
-  #
-  # install1 $base/spacemacs    ~/.spacemacs
-  install1 $base/agignore     ~/.agignore
-  install1 $base/tmux.conf    ~/.tmux.conf
-  install1 $base/gitconfig    ~/.gitconfig
-  install1 $base/gitignore    ~/.gitignore
-  install1 $base/VSCode/settings.json ~/Library/Application\ Support/Code/User/settings.json
-  install1 $base/VSCode/keybindings.json ~/Library/Application\ Support/Code/User/keybindings.json
-
-  fisher install decors/fish-ghq
-end
-
-install
+link "$base/zshenv"      ~/.zshenv
+link "$base/config"      ~/.config
+link "$base/bin"         ~/.bin
+link "$base/hammerspoon" ~/.hammerspoon
+link "$base/gitconfig"   ~/.gitconfig
+link "$base/gitignore"   ~/.gitignore

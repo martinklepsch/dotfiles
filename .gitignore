@@ -8,23 +8,9 @@
 # ~/.config points at config/, so every app dumps its state, caches and
 # credentials here. Ignore everything and allowlist the configs we manage.
 /config/*
-!/config/clojure/
-!/config/fish/
-!/config/karabiner/
-!/config/karabiner.edn
 !/config/nvim/
 !/config/zsh/
 
-# fish
-config/fish/fish_history
-config/fish/fish_read_history
-config/fish/fishd.*
-# fisher install decors/fish-ghq
-config/fish/functions/__ghq_repository_search.fish
-config/fish/conf.d/ghq_key_bindings.fish
-config/fish/completions
-
-config/karabiner/automatic_backups/
 
 config/nvim/autoload/plug.vim
 config/nvim/autoload/plug.vim.old

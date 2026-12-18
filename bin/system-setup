@@ -1,0 +1,8 @@
+#!/bin/zsh
+# One-off macOS defaults for a fresh machine.
+
+shots="$HOME/Library/Mobile Documents/com~apple~CloudDocs/Screenshots"
+mkdir -p "$shots"
+defaults write com.apple.screencapture location "$shots"
+killall SystemUIServer 2>/dev/null
+echo "Screenshots now go to iCloud Drive/Screenshots"
