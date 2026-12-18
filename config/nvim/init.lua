@@ -422,7 +422,6 @@ map("n", "<D-S-p>", function() telescope_builtin.commands() end)
 
 -- Commands
 vim.api.nvim_create_user_command("MigrationTimeStamp", "r !date -u '+\\%Y-\\%m-\\%d--\\%H-\\%M'", {})
-vim.api.nvim_create_user_command("PasteAsHiccup", "r !pbpaste | html2hiccup", {})
 
 -- Clojure specific settings
 vim.g.clojure_align_subforms = 1
